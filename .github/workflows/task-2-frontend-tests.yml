@@ -35,12 +35,7 @@ jobs:
       - name: Create environment.ts from secrets
         run: |
           mkdir -p mock/Login/src/environments
-          cat > mock/Login/src/environments/environment.ts <<EOF
-          export const environment = {
-            validUsername: '${{ secrets.VALID_USERNAME }}',
-            validPassword: '${{ secrets.VALID_PASSWORD }}',
-          };
-           EOF
+          printf "export const environment = {\n  validUsername: '%s',\n  validPassword: '%s',\n};\n" "${{ secrets.VALID_USERNAME }}" "${{ secrets.VALID_PASSWORD }}" > mock/Login/src/environments/environment.ts
 
       - name: Install Angular app dependencies
         run: npm --prefix mock/Login install --no-audit --no-fund
