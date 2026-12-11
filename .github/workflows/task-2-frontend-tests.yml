@@ -40,7 +40,9 @@ jobs:
             validUsername: '${{ secrets.VALID_USERNAME }}',
             validPassword: '${{ secrets.VALID_PASSWORD }}',
           };
-          EOF
+           EOF
+
+      - name: Install Angular app dependencies
         run: npm --prefix mock/Login install --no-audit --no-fund
 
       - name: Install Chromium
