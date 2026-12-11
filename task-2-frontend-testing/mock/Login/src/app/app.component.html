@@ -1,0 +1,41 @@
+<main>
+  @if (!loggedIn()) {
+    <h1>Login</h1>
+
+    <form aria-label="Login form" (submit)="login(); $event.preventDefault()">
+      <div>
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          [value]="username()"
+          (input)="username.set($any($event.target).value)"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          [value]="password()"
+          (input)="password.set($any($event.target).value)"
+          required
+        />
+      </div>
+
+      <button type="submit">Login</button>
+
+      @if (errorMessage()) {
+        <p role="alert">{{ errorMessage() }}</p>
+      }
+    </form>
+  } @else {
+    <h1>Welcome, {{ username() }}!</h1>
+    <p>You are logged in.</p>
+    <button type="button" (click)="logout()">Logout</button>
+  }
+</main>

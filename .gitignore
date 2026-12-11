@@ -12,7 +12,7 @@ node_modules
 package-lock.json
 
 # Environment files
-/.env
+.env
 
 # Angular CLI and build artefacts
 /.angular-cli.json
@@ -29,3 +29,4 @@ yarn-error.log*
 # Playwright
 playwright-report/
 test-results/
+task-2-frontend-testing/mock/Login/src/environments/environment.ts

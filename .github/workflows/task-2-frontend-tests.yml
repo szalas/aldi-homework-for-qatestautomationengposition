@@ -1,0 +1,63 @@
+name: Task 2 - Frontend tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: task-2-frontend-tests
+  cancel-in-progress: true
+
+jobs:
+  e2e-tests:
+    name: Playwright login suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: task-2-frontend-testing
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright test dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Create environment.ts from secrets
+        run: |
+          mkdir -p mock/Login/src/environments
+          cat > mock/Login/src/environments/environment.ts <<EOF
+          export const environment = {
+            validUsername: '${{ secrets.VALID_USERNAME }}',
+            validPassword: '${{ secrets.VALID_PASSWORD }}',
+          };
+          EOF
+        run: npm --prefix mock/Login install --no-audit --no-fund
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E tests
+        run: npx playwright test
+        env:
+          CI: true
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: task-2-playwright-report
+          path: |
+            task-2-frontend-testing/playwright-report/
+            task-2-frontend-testing/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

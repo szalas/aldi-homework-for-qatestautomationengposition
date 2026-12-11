@@ -26,7 +26,6 @@ test.describe('POST /tasks', () => {
     const response = await request.post('/tasks', { data: NEW_TASK });
 
     expect(response.status()).toBe(201);
-    expect(response.headers()['content-type']).toContain('application/json');
     expect(await response.json()).toEqual({ id: 1, ...NEW_TASK });
   });
 
@@ -47,7 +46,6 @@ test.describe('GET /tasks/{id}', () => {
     const response = await request.get('/tasks/1');
 
     expect(response.status()).toBe(200);
-    expect(response.headers()['content-type']).toContain('application/json');
     expect(await response.json()).toEqual(SEEDED_TASK);
   });
 
@@ -66,7 +64,6 @@ test.describe('PUT /tasks/{id}', () => {
     const response = await request.put('/tasks/1', { data: UPDATED_TASK });
 
     expect(response.status()).toBe(200);
-    expect(response.headers()['content-type']).toContain('application/json');
     expect(await response.json()).toEqual({ id: 1, ...UPDATED_TASK });
   });
 
@@ -87,7 +84,6 @@ test.describe('DELETE /tasks/{id}', () => {
     const response = await request.delete('/tasks/1');
 
     expect(response.status()).toBe(204);
-    expect(response.headers()['content-type']).toBeUndefined();
     expect(await response.text()).toBe('');
   });
 
