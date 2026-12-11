@@ -1,0 +1,16 @@
+{
+  "name": "task-3-api-testing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright API test suite for the task-management mock API",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test",
+    "test:report": "playwright show-report",
+    "mock": "node mock/index.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "express": "^5.3.0"
+  }
+}
