@@ -47,6 +47,8 @@ jobs:
         run: npx playwright test
         env:
           CI: true
+          VALID_USERNAME: ${{ secrets.VALID_USERNAME }}
+          VALID_PASSWORD: ${{ secrets.VALID_PASSWORD }}
 
       - name: Upload Playwright report
         if: always()
